@@ -1,0 +1,93 @@
+/* Storm Bay · system fonts and local resources only */
+:root {
+  color-scheme: light;
+  --ink: #143144;
+  --tide: #066260;
+  --navy: #0a2939;
+  --sail: #fbf8f0;
+  --line: #cdd8d1;
+  --dim: #455e65;
+  --gold: #ffd58a;
+  font: 112.5%/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: var(--sail);
+  overflow-wrap: anywhere;
+}
+* {box-sizing: border-box}
+body, h1, h2, p, ul, ol {margin: 0}
+a {color: var(--tide); text-decoration-thickness: .075em; text-underline-offset: .2em}
+a:hover {text-decoration-thickness: .145em}
+a:focus-visible {outline: .18rem solid #b94318; outline-offset: .2rem; border-radius: .1rem}
+header a:focus-visible, footer a:focus-visible, .send:focus-visible {outline-color: var(--gold); box-shadow: 0 0 0 .45rem var(--navy)}
+.skip {position: absolute; z-index: 4; left: .65rem; top: .65rem; padding: .5rem; transform: translateY(-165%); background: white}
+.skip:focus {transform: none}
+.wrap {width: min(91%, 65rem); margin: 0 auto}
+header, footer {color: #f7fbf9; background: var(--navy)}
+header a, footer a {color: inherit}
+.top, .links, .credit {display: flex; gap: .55rem 1.4rem; flex-wrap: wrap; align-items: center}
+.top {justify-content: space-between; padding-block: .8rem; border-bottom: 1px solid #41606a}
+.brand {display: flex; align-items: center; gap: .65rem; line-height: 1.2}
+.brand svg {color: var(--gold); width: 2rem; flex: none}
+.brand b {display: block; font-size: 1.07rem; letter-spacing: -.025em}
+.brand small {font-size: .79rem; color: #b6d8d5}
+.links {font-size: .89rem; font-weight: 600; column-gap: 1.2rem}
+.links a {padding-block: .55rem; text-decoration: none; display: inline-block}
+.links a[aria-current], .links a:hover {color: var(--gold); text-decoration: underline; text-underline-offset: .5rem}
+.hero {display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); align-items: end; gap: .25rem 1rem}
+.lead {padding-block: clamp(1.7rem, 4vw, 3.8rem) clamp(2.1rem, 5vw, 4.3rem)}
+.hero svg {display: block; width: 100%; max-height: 18rem; align-self: end}
+.kicker, .index h2 {font: 700 .73rem/1.5 system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--gold)}
+h1, h2 {font-family: Georgia, "Times New Roman", serif; letter-spacing: -.026em; line-height: 1.13; text-wrap: balance}
+h1 {font-size: clamp(2.15rem, 6vw, 4.3rem); margin: .2em 0; color: #fffaf0}
+.hero p:last-child {color: #cee3e5; max-width: 41ch; line-height: 1.55}
+main {display: grid; grid-template-columns: minmax(9.8rem, .73fr) minmax(0, 2fr); gap: 2.5rem 5%; align-items: start; padding: clamp(1.65rem, 5vw, 3.7rem) 0}
+.index {padding-right: 1rem}
+.index h2 {color: var(--tide); margin-bottom: .5rem}
+.index ol {list-style: none; padding: 0; counter-reset: mark}
+.index li {counter-increment: mark; border-bottom: 1px solid var(--line)}
+.index a {display: flex; gap: .7rem; font-size: .89rem; font-weight: 600; padding-block: .68rem; line-height: 1.42; text-decoration: none}
+.index a::before {content: counter(mark, decimal-leading-zero); font-variant-numeric: tabular-nums; color: var(--dim); font-size: .77rem; margin-top: .11rem}
+.index a:hover {text-decoration: underline}
+article {max-width: 40rem}
+section {scroll-margin-top: 1rem}
+section + section {margin-top: 2rem; border-top: 1px solid var(--line); padding-top: 2rem}
+h2 {font-size: clamp(1.55rem, 3.25vw, 2.12rem)}
+h2 + *, article p + p, article p + ol {margin-top: .8rem}
+article ol {padding-left: 1.5rem}
+article li {padding-left: .24rem}
+article li + li {margin-top: .55rem}
+article li::marker {color: var(--tide); font-weight: 750}
+article strong {font-weight: 680}
+.note {border-left: .23rem solid #208078; padding: .85rem 1rem; background: #e5efe9}
+.send {display: inline-block; padding: .72rem 1rem; border-radius: .4rem; background: #075957; color: #fff; font-weight: 650}
+.send:hover {background: var(--navy)}
+footer {padding: 2rem 0}
+.credit {justify-content: space-between; align-items: flex-start; font-size: .88rem; color: #cee3e5}
+address {font-style: normal; line-height: 1.7}
+.credit b {color: white}
+.credit a {color: var(--gold); display: inline-block; padding-block: .38rem}
+@media (max-width: 45rem) {
+  .wrap {width: min(90%, 36rem)}
+  .top {padding-block: .8rem .35rem}
+  .hero, main {grid-template-columns: minmax(0, 1fr)}
+  .hero svg {width: min(100%, 22rem); margin-left: auto}
+  .lead {padding: 1.4rem 0 0}
+  main {row-gap: 1.75rem}
+  .index {padding: 0}
+  .index ol {display: flex; gap: 0 1rem; flex-wrap: wrap}
+  .index a {padding: .62rem 0; font-size: .86rem}
+  .index a::before {display: none}
+}
+@media (max-width: 24rem) {
+  .links {column-gap: 1rem}
+  .index ol {column-gap: .77rem}
+}
+@media print {
+  header, footer, .send {color: var(--ink); background: white}
+  .brand, .index, nav, .hero svg, .skip {display: none}
+  main, .hero {display: block}
+  .lead {padding: 0}
+  h1, .hero p:last-child, .credit, .credit b, .credit a, .kicker {color: var(--ink)}
+  h2 {break-after: avoid}
+  article {max-width: none}
+}
